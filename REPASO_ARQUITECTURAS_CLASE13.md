@@ -1,4 +1,4 @@
-# Repaso: monolito, SOA, microservicios y Clase 13
+# Repaso: monolito, SOA, microservicios, Clase 13 y machine learning
 
 1. [Comparación rápida](#1-comparación-rápida)
 2. [Monolito](#2-monolito)
@@ -6,8 +6,9 @@
 4. [Microservicios](#4-microservicios)
 5. [Clase 13: gateway, resiliencia y Swagger](#5-clase-13-gateway-resiliencia-y-swagger)
 6. [Cómo dibujarlo en el examen](#6-cómo-dibujarlo-en-el-examen)
+7. [Machine learning: conceptos](#7-machine-learning-conceptos)
 
-Los tres diagramas resuelven **el mismo proyecto**, para ver qué cambia de una arquitectura a otra.
+Los diagramas de las tres arquitecturas resuelven **el mismo proyecto**, para ver qué cambia de una arquitectura a otra.
 
 > **Proyecto de ejemplo: ParkIoT (estacionamiento inteligente).** Los conductores ven espacios libres,
 > reservan y pagan desde una app. Los sensores avisan si un espacio está ocupado. El administrador usa un portal web.
@@ -370,3 +371,145 @@ Se abre en `http://localhost:8090/swagger-ui/index.html`.
 > Eureka evita direcciones fijas y el circuit breaker impide fallas en cascada. A cambio, hay más latencia,
 > consistencia eventual y mayor complejidad operativa. Para un proyecto pequeño convendría un monolito, y SOA
 > si el objetivo fuera integrar sistemas que la empresa ya tiene.
+
+## 7. Machine learning: conceptos
+
+> Repaso general: no está basado en una lámina del curso. Si el profesor dio una definición propia, usar la suya.
+
+### Qué es
+
+**Machine learning (ML)** es la rama de la inteligencia artificial en la que un programa **aprende patrones a partir
+de datos**, sin que se escriban todas las reglas a mano.
+
+- Programación tradicional: datos + **reglas** → respuestas.
+- Machine learning: datos + **respuestas** → reglas (el **modelo**).
+
+**IA ⊃ machine learning ⊃ deep learning.** El *deep learning* usa redes neuronales de muchas capas; la *IA generativa*
+crea contenido nuevo (texto, imágenes) y hoy se apoya en deep learning.
+
+### Tipos de aprendizaje
+
+| Tipo | Datos | Objetivo | Algoritmos | Ejemplo en ParkIoT |
+|---|---|---|---|---|
+| **Supervisado** | Con etiqueta (respuesta conocida) | Predecir | Regresión, árboles, KNN, SVM, redes neuronales | Predecir si habrá espacio a las 6 p. m. |
+| **No supervisado** | Sin etiqueta | Encontrar grupos o patrones | K-means, PCA | Agrupar conductores por hábitos |
+| **Por refuerzo** | Premios y castigos | Aprender qué acción conviene | Q-learning | Ajustar tarifas según la demanda |
+
+**Dentro del supervisado:**
+- **Clasificación:** predice una **categoría** (ocupado / libre, spam / no spam).
+- **Regresión:** predice un **número** (temperatura, precio, minutos de espera).
+
+⚠️ La **regresión logística** se usa para **clasificar**, pese a su nombre.
+
+### Algoritmos en una línea
+
+| Algoritmo | Idea |
+|---|---|
+| Regresión lineal | Ajusta una recta: `y = w·x + b` |
+| Regresión logística | Da una probabilidad entre 0 y 1 para clasificar |
+| Árbol de decisión | Preguntas sí/no encadenadas; fácil de explicar |
+| Random forest | Muchos árboles que votan; reduce el sobreajuste |
+| KNN | Clasifica según los K vecinos más cercanos |
+| SVM | Busca la frontera con mayor margen entre clases |
+| K-means | Forma K grupos alrededor de centroides (**no supervisado**) |
+| Red neuronal | Capas de neuronas con pesos que se ajustan al entrenar |
+
+**No confundir:** KNN es supervisado (K = vecinos); K-means es no supervisado (K = grupos).
+
+### Flujo de un proyecto
+
+```mermaid
+flowchart TB
+    A["1. Recolectar datos"] --> B["2. Limpiar y preparar"]
+    B --> C["3. Dividir: entrenamiento, validación y prueba"]
+    C --> D["4. Entrenar el modelo"]
+    D --> E["5. Evaluar con datos nuevos"]
+    E -->|Mal resultado| B
+    E -->|Buen resultado| F["6. Desplegar (API o dispositivo)"]
+    F --> G["7. Monitorear y reentrenar"]
+    G --> A
+```
+
+- **Entrenamiento** (~70 %): el modelo aprende. **Validación** (~15 %): se ajustan hiperparámetros.
+  **Prueba** (~15 %): evaluación final con datos nunca vistos. Los porcentajes son orientativos.
+
+### Vocabulario
+
+| Término | Significado |
+|---|---|
+| **Feature** (característica) | Variable de entrada: hora, día, temperatura |
+| **Label** (etiqueta) | Respuesta que se quiere predecir |
+| **Modelo** | Lo aprendido: función que convierte entradas en predicción |
+| **Entrenamiento / inferencia** | Aprender de los datos / usar el modelo ya entrenado |
+| **Parámetro** | Lo aprende el modelo (pesos) |
+| **Hiperparámetro** | Lo elige la persona (K, tasa de aprendizaje, épocas) |
+| **Época** | Una pasada completa por los datos de entrenamiento |
+| **Función de pérdida** | Mide el error; entrenar es minimizarla |
+| **Descenso de gradiente** | Método que ajusta los pesos poco a poco para reducir la pérdida |
+
+### Overfitting y underfitting
+
+| | Entrenamiento | Prueba | Causa | Solución |
+|---|---|---|---|---|
+| **Overfitting** (sobreajuste) | Muy bien | Mal | Memorizó, no generaliza (alta varianza) | Más datos, modelo más simple, regularización, *dropout* |
+| **Underfitting** (subajuste) | Mal | Mal | Modelo demasiado simple (alto sesgo) | Modelo más complejo, mejores features, entrenar más |
+
+### Métricas
+
+| Matriz de confusión | Predijo positivo | Predijo negativo |
+|---|---|---|
+| **Era positivo** | VP (verdadero positivo) | FN (falso negativo) |
+| **Era negativo** | FP (falso positivo) | VN (verdadero negativo) |
+
+| Métrica | Fórmula | Pregunta que responde |
+|---|---|---|
+| **Accuracy** (exactitud) | (VP + VN) / total | ¿Cuánto acertó en general? |
+| **Precision** | VP / (VP + FP) | De lo que marcó positivo, ¿cuánto lo era? |
+| **Recall** (sensibilidad) | VP / (VP + FN) | De los positivos reales, ¿cuántos encontró? |
+| **F1** | 2·P·R / (P + R) | Equilibrio entre precision y recall |
+
+**Ejemplo:** VP = 40, FP = 10, FN = 20, VN = 30 (total 100).
+Accuracy = 70/100 = **0,70**; precision = 40/50 = **0,80**; recall = 40/60 ≈ **0,67**; F1 ≈ **0,73**.
+
+- Con clases desbalanceadas el accuracy engaña: si 99 % de los equipos está sano, decir siempre "sano" acierta el 99 %.
+- Importa el **recall** si es grave no detectar (incendio, enfermedad); la **precision** si es grave una falsa alarma
+  (enviar a spam un correo importante).
+- En **regresión** se usan MAE, MSE, RMSE y R².
+
+### ML en IoT: ¿nube o edge?
+
+| | Nube | Edge / TinyML (en el dispositivo) |
+|---|---|---|
+| **Ventajas** | Mucha capacidad; fácil de actualizar; sirve para entrenar | Baja latencia, funciona sin internet, más privacidad, menos tráfico |
+| **Desventajas** | Depende de la red; latencia; costo de enviar datos | Poca memoria y batería; modelos pequeños; actualizar muchos equipos |
+| **Ejemplo** | Predecir la demanda semanal | Cámara que detecta un auto en el momento |
+
+Lo habitual es **entrenar en la nube y hacer inferencia en el edge** (por ejemplo, con TensorFlow Lite, hoy LiteRT).
+
+**Usos en IoT:** mantenimiento predictivo, detección de anomalías, visión por computadora, predicción de consumo, reconocimiento de voz.
+
+### Cómo entra en la arquitectura de microservicios
+
+El modelo se publica como un servicio más, por ejemplo `service-prediccion`:
+
+```mermaid
+flowchart TB
+    APP["App Android"] -->|REST| GW["API Gateway"]
+    SEN["Sensores IoT"] -->|MQTT| ESP["service-espacios"]
+    GW -->|REST| ESP
+    ESP -->|"Feign + circuit breaker"| ML["service-prediccion<br/>(inferencia)"]
+    ESP --> DB[("Historial de ocupación")]
+    DB --> TR["Entrenamiento periódico"]
+    TR -->|modelo nuevo| ML
+```
+
+**Ventaja:** escala y se actualiza sin tocar lo demás. Si falla, el circuit breaker devuelve un fallback
+(por ejemplo, el promedio histórico).
+
+### Preguntas típicas
+
+1. **¿Supervisado o no supervisado?** Si los datos tienen la respuesta, supervisado.
+2. **¿Clasificación o regresión?** Categoría: clasificación. Número: regresión.
+3. **99 % en entrenamiento y 60 % en prueba, ¿qué pasa?** Overfitting.
+4. **¿Por qué separar datos de prueba?** Para medir si generaliza y no solo memorizó.
+5. **¿Cuándo no usar ML?** Si bastan reglas simples, hay pocos datos o se necesita una respuesta exacta y explicable.
