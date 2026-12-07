@@ -199,7 +199,6 @@ y se devuelve una respuesta alternativa (*fallback*).
 
 ```mermaid
 stateDiagram-v2
-    direction LR
     state "Cerrado (normal)" as Cerrado
     state "Semiabierto (prueba)" as Semi
     state "Abierto (no llama)" as Abierto
