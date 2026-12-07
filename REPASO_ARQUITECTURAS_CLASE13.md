@@ -33,34 +33,7 @@ Los tres diagramas resuelven **el mismo proyecto**, para ver qué cambia de una 
 
 Toda la lógica está en un solo programa y se despliega como una unidad.
 
-```mermaid
-flowchart TB
-    APP["App Android<br/>(conductor)"]
-    WEB["Portal web<br/>(administrador)"]
-    SEN["Sensores IoT"]
-
-    subgraph MONO["ParkIoT: una sola aplicación Spring Boot :8080"]
-        API["Controladores REST"]
-        USU["Módulo Usuarios"]
-        RES["Módulo Reservas"]
-        PAG["Módulo Pagos"]
-        ESP["Módulo Espacios"]
-        API --> USU
-        API --> RES
-        API --> PAG
-        API --> ESP
-    end
-
-    DB[("MySQL única")]
-
-    APP -->|HTTPS| API
-    WEB -->|HTTPS| API
-    SEN -->|HTTP| API
-    USU --> DB
-    RES --> DB
-    PAG --> DB
-    ESP --> DB
-```
+![ParkIoT: monolito](diagramas/monolito.svg)
 
 | Ventajas | Desventajas |
 |---|---|
@@ -76,34 +49,7 @@ flowchart TB
 *Service-Oriented Architecture*. Servicios grandes que se comunican mediante un **ESB** (*Enterprise Service Bus*),
 que enruta y traduce mensajes. Es útil para conectar sistemas que la empresa ya tiene.
 
-```mermaid
-flowchart TB
-    APP["App Android"]
-    WEB["Portal web"]
-    SEN["Sensores IoT"]
-
-    ESB{{"ESB: bus de servicios<br/>enruta, transforma y orquesta"}}
-
-    subgraph SERV["Servicios empresariales"]
-        CLI["Servicio Clientes<br/>(usuarios y vehículos)"]
-        OPE["Servicio Operaciones<br/>(espacios y reservas)"]
-        FIN["Servicio Finanzas<br/>(pagos y facturas)"]
-    end
-
-    ERP["ERP antiguo<br/>de la empresa"]
-    DB[("BD compartida")]
-
-    APP -->|REST| ESB
-    WEB -->|REST| ESB
-    SEN -->|MQTT| ESB
-    ESB <-->|SOAP| CLI
-    ESB <-->|SOAP| OPE
-    ESB <-->|SOAP| FIN
-    ESB <-->|Adaptador| ERP
-    CLI --> DB
-    OPE --> DB
-    FIN --> DB
-```
+![ParkIoT: soa](diagramas/soa.svg)
 
 | Ventajas | Desventajas |
 |---|---|
@@ -118,53 +64,7 @@ flowchart TB
 
 Cada servicio cubre una función, tiene su propia BD y se despliega y escala por separado.
 
-```mermaid
-flowchart TB
-    APP["App Android"]
-    WEB["Portal web"]
-    SEN["Sensores IoT"]
-
-    subgraph RED["Red interna"]
-        GW["API Gateway :8090<br/>autentica, enruta y balancea"]
-        EUR["Eureka Server :8761"]
-        MQ[["Broker MQTT"]]
-
-        USU["service-usuarios :8010"]
-        RES["service-reservas :8020<br/>Feign + circuit breaker"]
-        PAG["service-pagos :8030"]
-        ESP["service-espacios<br/>2 instancias :8040 y :8041"]
-
-        DBU[("BD usuarios<br/>MySQL")]
-        DBR[("BD reservas<br/>MySQL")]
-        DBP[("BD pagos<br/>MySQL")]
-        DBE[("BD espacios<br/>MongoDB")]
-    end
-
-    APP -->|HTTPS| GW
-    WEB -->|HTTPS| GW
-    SEN -->|MQTT| MQ
-    MQ -->|eventos| ESP
-
-    GW -->|REST| USU
-    GW -->|REST| RES
-    GW -->|REST| PAG
-    GW -->|REST| ESP
-    RES -->|Feign + CB| ESP
-    RES -->|Feign + CB| PAG
-
-    USU --> DBU
-    RES --> DBR
-    PAG --> DBP
-    ESP --> DBE
-
-    GW -.->|consulta| EUR
-    USU -.->|registro| EUR
-    RES -.->|registro| EUR
-    PAG -.->|registro| EUR
-    ESP -.->|registro| EUR
-```
-
-Flecha continua: datos o peticiones. Flecha punteada: registro y consulta en Eureka. CB: circuit breaker.
+![ParkIoT: microservicios](diagramas/microservicios.svg)
 
 | Ventajas | Desventajas |
 |---|---|

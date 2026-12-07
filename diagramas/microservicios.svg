@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" width="1000" height="670" font-family="Arial, Helvetica, sans-serif"><title>ParkIoT con microservicios</title><defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444441"/></marker><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7F77DD"/></marker></defs><rect width="1000" height="670" fill="#fff"/><rect x="250" y="20" width="160" height="60" rx="10" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
+<text x="330.0" y="45.0" font-size="16" font-weight="700" fill="#5F5E5A" text-anchor="middle">App Android</text>
+<text x="330.0" y="65.0" font-size="13" font-weight="400" fill="#5F5E5A" text-anchor="middle">Conductor</text>
+<rect x="480" y="20" width="160" height="60" rx="10" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
+<text x="560.0" y="45.0" font-size="16" font-weight="700" fill="#5F5E5A" text-anchor="middle">Portal web</text>
+<text x="560.0" y="65.0" font-size="13" font-weight="400" fill="#5F5E5A" text-anchor="middle">Administrador</text>
+<rect x="805" y="20" width="160" height="60" rx="10" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
+<text x="885.0" y="45.0" font-size="16" font-weight="700" fill="#5F5E5A" text-anchor="middle">Sensores IoT</text>
+<text x="885.0" y="65.0" font-size="13" font-weight="400" fill="#5F5E5A" text-anchor="middle">Ocupación</text>
+<rect x="20" y="120" width="960" height="530" rx="14" fill="none" stroke="#888780" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="36" y="145" font-size="15" font-weight="700" fill="#5F5E5A" text-anchor="start">Red interna</text>
+<path d="M330 80V158" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<path d="M560 80V158" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<path d="M885 80V158" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<text x="338" y="108" font-size="13" font-weight="400" fill="#444441" text-anchor="start">HTTPS</text>
+<text x="568" y="108" font-size="13" font-weight="400" fill="#444441" text-anchor="start">HTTPS</text>
+<text x="893" y="108" font-size="13" font-weight="400" fill="#444441" text-anchor="start">MQTT</text>
+<rect x="200" y="160" width="610" height="65" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+<text x="505.0" y="187.5" font-size="16" font-weight="700" fill="#534AB7" text-anchor="middle">API Gateway :8090</text>
+<text x="505.0" y="207.5" font-size="13" font-weight="400" fill="#534AB7" text-anchor="middle">Autentica, enruta y balancea (lb://)</text>
+<rect x="835" y="160" width="125" height="65" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="2"/>
+<text x="897.5" y="187.5" font-size="16" font-weight="700" fill="#854F0B" text-anchor="middle">Broker</text>
+<text x="897.5" y="207.5" font-size="13" font-weight="400" fill="#854F0B" text-anchor="middle">MQTT</text>
+<rect x="35" y="320" width="130" height="70" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+<text x="100.0" y="350.0" font-size="16" font-weight="700" fill="#534AB7" text-anchor="middle">Eureka</text>
+<text x="100.0" y="370.0" font-size="13" font-weight="400" fill="#534AB7" text-anchor="middle">Registro :8761</text>
+<rect x="778" y="328" width="160" height="70" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<rect x="200" y="320" width="160" height="70" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="280.0" y="350.0" font-size="16" font-weight="700" fill="#0F6E56" text-anchor="middle">usuarios</text>
+<text x="280.0" y="370.0" font-size="13" font-weight="400" fill="#0F6E56" text-anchor="middle">service :8010</text>
+<rect x="390" y="320" width="160" height="70" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="470.0" y="350.0" font-size="16" font-weight="700" fill="#0F6E56" text-anchor="middle">pagos</text>
+<text x="470.0" y="370.0" font-size="13" font-weight="400" fill="#0F6E56" text-anchor="middle">service :8030</text>
+<rect x="580" y="320" width="160" height="70" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="660.0" y="350.0" font-size="16" font-weight="700" fill="#0F6E56" text-anchor="middle">reservas</text>
+<text x="660.0" y="370.0" font-size="13" font-weight="400" fill="#0F6E56" text-anchor="middle">service :8020</text>
+<rect x="770" y="320" width="160" height="70" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="850.0" y="350.0" font-size="16" font-weight="700" fill="#0F6E56" text-anchor="middle">espacios</text>
+<text x="850.0" y="370.0" font-size="13" font-weight="400" fill="#0F6E56" text-anchor="middle">:8040 y :8041</text>
+<path d="M280 225V318" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<text x="273" y="275" font-size="13" font-weight="400" fill="#444441" text-anchor="end">REST</text>
+<path d="M470 225V318" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<text x="463" y="275" font-size="13" font-weight="400" fill="#444441" text-anchor="end">REST</text>
+<path d="M660 225V318" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<text x="653" y="275" font-size="13" font-weight="400" fill="#444441" text-anchor="end">REST</text>
+<path d="M790 225V318" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<text x="783" y="275" font-size="13" font-weight="400" fill="#444441" text-anchor="end">REST</text>
+<path d="M885 225V318" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<text x="893" y="275" font-size="13" font-weight="400" fill="#444441" text-anchor="start">Eventos</text>
+<path d="M580 355H552" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<path d="M740 355H768" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<text x="566" y="345" font-size="12" font-weight="700" fill="#993C1D" text-anchor="middle">CB</text>
+<text x="754" y="345" font-size="12" font-weight="700" fill="#993C1D" text-anchor="middle">CB</text>
+<path d="M240 390V435" fill="none" stroke="#7F77DD" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M300 390V488" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<path d="M215 500v55a70.0 10 0 0 0 140 0v-55" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/><ellipse cx="285.0" cy="500" rx="70.0" ry="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/>
+<text x="285.0" y="530.5" font-size="16" font-weight="700" fill="#185FA5" text-anchor="middle">BD usuarios</text>
+<text x="285.0" y="550.5" font-size="13" font-weight="400" fill="#185FA5" text-anchor="middle">MySQL</text>
+<path d="M430 390V435" fill="none" stroke="#7F77DD" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M490 390V488" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<path d="M405 500v55a70.0 10 0 0 0 140 0v-55" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/><ellipse cx="475.0" cy="500" rx="70.0" ry="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/>
+<text x="475.0" y="530.5" font-size="16" font-weight="700" fill="#185FA5" text-anchor="middle">BD pagos</text>
+<text x="475.0" y="550.5" font-size="13" font-weight="400" fill="#185FA5" text-anchor="middle">MySQL</text>
+<path d="M620 390V435" fill="none" stroke="#7F77DD" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M680 390V488" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<path d="M595 500v55a70.0 10 0 0 0 140 0v-55" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/><ellipse cx="665.0" cy="500" rx="70.0" ry="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/>
+<text x="665.0" y="530.5" font-size="16" font-weight="700" fill="#185FA5" text-anchor="middle">BD reservas</text>
+<text x="665.0" y="550.5" font-size="13" font-weight="400" fill="#185FA5" text-anchor="middle">MySQL</text>
+<path d="M810 398V435" fill="none" stroke="#7F77DD" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M870 398V488" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<path d="M785 500v55a70.0 10 0 0 0 140 0v-55" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/><ellipse cx="855.0" cy="500" rx="70.0" ry="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/>
+<text x="855.0" y="530.5" font-size="16" font-weight="700" fill="#185FA5" text-anchor="middle">BD espacios</text>
+<text x="855.0" y="550.5" font-size="13" font-weight="400" fill="#185FA5" text-anchor="middle">MongoDB</text>
+<path d="M810 435H100V392" fill="none" stroke="#7F77DD" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#d)"/>
+<path d="M200 192H100V318" fill="none" stroke="#7F77DD" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#d)"/>
+<text x="108" y="215" font-size="13" font-weight="400" fill="#444441" text-anchor="start">Consulta</text>
+<text x="108" y="427" font-size="13" font-weight="400" fill="#444441" text-anchor="start">Registro</text>
+<path d="M50 612H100" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#s)"/>
+<text x="110" y="617" font-size="13" font-weight="400" fill="#444441" text-anchor="start">Petición o dato</text>
+<path d="M260 612H310" fill="none" stroke="#7F77DD" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#d)"/>
+<text x="320" y="617" font-size="13" font-weight="400" fill="#444441" text-anchor="start">Registro / consulta en Eureka</text>
+<text x="540" y="617" font-size="13" font-weight="700" fill="#993C1D" text-anchor="middle">CB</text>
+<text x="560" y="617" font-size="13" font-weight="400" fill="#444441" text-anchor="start">Llamada Feign con circuit breaker</text>
+<text x="790" y="617" font-size="13" font-weight="400" fill="#444441" text-anchor="start">Caja doble: 2 instancias</text></svg>
